@@ -40,8 +40,15 @@ export const CATEGORY_MAP = {
 
   'building': { slug: 'building-materials', name: 'Building Materials' },
   'building-materials': { slug: 'building-materials', name: 'Building Materials' },
-  'plumbing-materials': { slug: 'building-materials', name: 'Building Materials' },
-  'plumbing': { slug: 'building-materials', name: 'Building Materials' },
+
+  'sanitary': { slug: 'sanitary-ware-bathroom-fittings', name: 'Sanitary Ware & Bathroom Fittings' },
+  'sanitary-ware': { slug: 'sanitary-ware-bathroom-fittings', name: 'Sanitary Ware & Bathroom Fittings' },
+  'sanitary-ware-bathroom-fittings': { slug: 'sanitary-ware-bathroom-fittings', name: 'Sanitary Ware & Bathroom Fittings' },
+  'bathroom-fittings': { slug: 'sanitary-ware-bathroom-fittings', name: 'Sanitary Ware & Bathroom Fittings' },
+
+  'plumbing': { slug: 'plumbing-fittings', name: 'Plumbing Fittings' },
+  'plumbing-fittings': { slug: 'plumbing-fittings', name: 'Plumbing Fittings' },
+  'plumbing-materials': { slug: 'plumbing-fittings', name: 'Plumbing Fittings' },
 
   'safety': { slug: 'safety-products', name: 'Safety Products' },
   'safety-products': { slug: 'safety-products', name: 'Safety Products' },
@@ -63,6 +70,8 @@ export const CATEGORY_NAMES = {
   'switches-sockets-electrical-accessories': 'Switches, Sockets & Electrical Accessories',
   'switchgear-control-panel-products': 'Switchgear & Control Panel Products',
   'building-materials': 'Building Materials',
+  'sanitary-ware-bathroom-fittings': 'Sanitary Ware & Bathroom Fittings',
+  'plumbing-fittings': 'Plumbing Fittings',
   'safety-products': 'Safety Products',
   'ac-spare-parts': 'AC Spair Parts',
   'adhesives-tools-hardware': 'Adhesives, Tools & Hardware'
@@ -133,7 +142,9 @@ export function getProductCategorySlug(product) {
   if (name.includes('socket') || name.includes('outlet') || name.includes('dimmer') || name.includes('gang') || name.includes('switch') || name.includes('doorbell') || name.includes('chime')) return 'switches-sockets-electrical-accessories';
   if (name.includes('mcb') || name.includes('rccb') || name.includes('mccb') || name.includes('breaker') || name.includes('switchgear') || name.includes('contactor') || name.includes('relay') || name.includes('distribution board')) return 'switchgear-control-panel-products';
   if (name.includes('compressor') || name.includes('refrigerant') || name.includes('hvac') || name.includes('capacitor') || name.includes('thermistor') || name.includes('blower motor') || name.includes('copper pipe')) return 'ac-spare-parts';
-  if (name.includes('pipe') || name.includes('valve') || name.includes('fitting') || name.includes('plumb') || name.includes('clamp') || name.includes('nail') || name.includes('paint')) return 'building-materials';
+  if (name.includes('sanitary') || name.includes('sink') || name.includes('basin') || name.includes('toilet') || name.includes('faucet') || name.includes('mixer') || name.includes('shower') || name.includes('bathroom')) return 'sanitary-ware-bathroom-fittings';
+  if (name.includes('plumb') || name.includes('pipe') || name.includes('valve') || name.includes('fitting') || name.includes('bibcock') || name.includes('flange') || name.includes('coupling')) return 'plumbing-fittings';
+  if (name.includes('clamp') || name.includes('nail') || name.includes('paint') || name.includes('cement') || name.includes('gypsum') || name.includes('building')) return 'building-materials';
   if (name.includes('drill') || name.includes('tester') || name.includes('thermometer') || name.includes('multimeter') || name.includes('hardware') || name.includes('tool') || name.includes('adhesive') || name.includes('sealant') || name.includes('silicone') || name.includes('screw') || name.includes('fastener')) return 'adhesives-tools-hardware';
 
   // 5. Brand heuristic (Fallback only if product name contains no specific keywords)

@@ -50,7 +50,20 @@ export const defaultCategories = [
   {"id":71,"name":"Blower motor","slug":"blower-motor","icon":"Box","description":"","parent_id":18},
   {"id":72,"name":"PCB Control Board","slug":"pcb-control-board","icon":"Box","description":"","parent_id":18},
   {"id":73,"name":"Copper pipe","slug":"copper-pipe","icon":"Box","description":"","parent_id":18},
-  {"id":74,"name":"Temperature sensor & Thermistor","slug":"temperature-sensor-thermistor","icon":"Box","description":"","parent_id":18}
+  {"id":74,"name":"Temperature sensor & Thermistor","slug":"temperature-sensor-thermistor","icon":"Box","description":"","parent_id":18},
+  {"id":80,"name":"Sanitary Ware & Bathroom Fittings","slug":"sanitary-ware-bathroom-fittings","icon":"Box","description":"Premium sanitary fixtures, vanity basins, toilets, luxury faucets and modern bathroom fittings.","parent_id":null},
+  {"id":81,"name":"Wash Basins & Sinks","slug":"wash-basins-sinks","icon":"Box","description":"","parent_id":80},
+  {"id":82,"name":"Water Closets & Toilets","slug":"water-closets-toilets","icon":"Box","description":"","parent_id":80},
+  {"id":83,"name":"Faucets & Mixers","slug":"faucets-mixers","icon":"Box","description":"","parent_id":80},
+  {"id":84,"name":"Shower Systems & Kits","slug":"shower-systems","icon":"Box","description":"","parent_id":80},
+  {"id":85,"name":"Bathroom Accessories","slug":"bathroom-accessories","icon":"Box","description":"","parent_id":80},
+  {"id":90,"name":"Plumbing Fittings","slug":"plumbing-fittings","icon":"Box","description":"High-grade plumbing fittings, UPVC/CPVC/PPR pipes, brass valves, and commercial fluid handling systems.","parent_id":null},
+  {"id":91,"name":"UPVC Pipes & Fittings","slug":"upvc-pipes-fittings","icon":"Box","description":"","parent_id":90},
+  {"id":92,"name":"CPVC & PPR Pipes & Fittings","slug":"cpvc-ppr-pipes-fittings","icon":"Box","description":"","parent_id":90},
+  {"id":93,"name":"Brass Valves & Bibcocks","slug":"brass-valves-bibcocks","icon":"Box","description":"","parent_id":90},
+  {"id":94,"name":"Gate & Ball Valves","slug":"gate-ball-valves","icon":"Box","description":"","parent_id":90},
+  {"id":95,"name":"Pipe Clamps & Hangers","slug":"pipe-clamps-hangers","icon":"Box","description":"","parent_id":90},
+  {"id":96,"name":"Water Tanks & Accessories","slug":"water-tanks-accessories","icon":"Box","description":"","parent_id":90}
 ];
 
 export const defaultProducts = [

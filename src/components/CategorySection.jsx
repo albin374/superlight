@@ -52,6 +52,20 @@ const DEFAULT_CATEGORIES = [
     image: '/ac.png',
     path: '/ac-spare-parts',
     slug: 'ac-spare-parts'
+  },
+  { 
+    id: 80, 
+    name: 'Sanitary Ware & Bathroom Fittings', 
+    image: '/Modern Plumbing Supply Showroom.png',
+    path: '/sanitary-ware-bathroom-fittings',
+    slug: 'sanitary-ware-bathroom-fittings'
+  },
+  { 
+    id: 81, 
+    name: 'Plumbing Fittings', 
+    image: '/Modern Plumbing Fittings Showroom.png',
+    path: '/plumbing-fittings',
+    slug: 'plumbing-fittings'
   }
 ];
 

@@ -18,9 +18,11 @@ import LightingSolutions from './components/lightingsolutions/LightingSolutions'
 import CableManagement from './components/cablemanagement/CableManagement'
 import AdhesivesToolsHardware from './components/adhesivestoolshardware/AdhesivesToolsHardware'
 import ElectricalAccessories from './components/electricalaccessories/ElectricalAccessories'
-import PlumbingMaterials from './components/plumbingmaterials/PlumbingMaterials'
-import HomeAutomation from './components/homeautomation/HomeAutomation'
+import BuildingMaterials, { PlumbingMaterials } from './components/buildingmaterials/BuildingMaterials'
+import SwitchgearControlPanelProducts, { HomeAutomation } from './components/switchgearcontrolpanelproducts/SwitchgearControlPanelProducts'
 import SafetyProducts from './components/safetyproducts/SafetyProducts'
+import SanitaryWareBathroomFittings from './components/sanitarywarebathroomfittings/SanitaryWareBathroomFittings'
+import PlumbingFittings from './components/plumbingfittings/PlumbingFittings'
 import AcSpareParts from './components/acspareparts/AcSpareParts'
 import DewaltBrand from './components/brands/DewaltBrand'
 import MakitaBrand from './components/brands/MakitaBrand'
@@ -123,6 +125,14 @@ function AppContent() {
     navigate('/safety-products');
   };
 
+  const goToSanitaryWareBathroomFittings = () => {
+    navigate('/sanitary-ware-bathroom-fittings');
+  };
+
+  const goToPlumbingFittings = () => {
+    navigate('/plumbing-fittings');
+  };
+
   const goToAcSpareParts = () => {
     navigate('/ac-spare-parts');
   };
@@ -150,6 +160,8 @@ function AppContent() {
         goToSwitchgear={goToSwitchgear}
         goToBuildingMaterials={goToBuildingMaterials}
         goToSafetyProducts={goToSafetyProducts}
+        goToSanitaryWareBathroomFittings={goToSanitaryWareBathroomFittings}
+        goToPlumbingFittings={goToPlumbingFittings}
         goToAcSpareParts={goToAcSpareParts}
         onProductClick={goToDetails}
       />
@@ -204,24 +216,56 @@ function AppContent() {
         <Route path="/switches" element={
           <ElectricalAccessories onProductClick={goToDetails} />
         } />
-        <Route path="/plumbing-materials" element={
-          <PlumbingMaterials 
+        <Route path="/plumbing-fittings" element={
+          <PlumbingFittings 
             onProductClick={goToDetails} 
-            title="Plumbing Materials"
-            highlightWord="Materials"
-            description="High-grade pipes, heavy-duty fittings, pressure valves, and specialized plumbing supplies designed for leak-free, long-lasting fluid handling."
+            title="Plumbing Fittings"
+            highlightWord="Fittings"
+            description="Comprehensive commercial and residential plumbing solutions, UPVC/CPVC/PPR piping systems, heavy-duty valves, couplings, connectors, and precision fluid-handling accessories."
+          />
+        } />
+        <Route path="/plumbing-materials" element={
+          <PlumbingFittings 
+            onProductClick={goToDetails} 
+            title="Plumbing Fittings"
+            highlightWord="Fittings"
+            description="Comprehensive commercial and residential plumbing solutions, UPVC/CPVC/PPR piping systems, heavy-duty valves, couplings, connectors, and precision fluid-handling accessories."
           />
         } />
         <Route path="/plumbing" element={
-          <PlumbingMaterials 
+          <PlumbingFittings 
             onProductClick={goToDetails} 
-            title="Plumbing Materials"
-            highlightWord="Materials"
-            description="High-grade pipes, heavy-duty fittings, pressure valves, and specialized plumbing supplies designed for leak-free, long-lasting fluid handling."
+            title="Plumbing Fittings"
+            highlightWord="Fittings"
+            description="Comprehensive commercial and residential plumbing solutions, UPVC/CPVC/PPR piping systems, heavy-duty valves, couplings, connectors, and precision fluid-handling accessories."
+          />
+        } />
+        <Route path="/sanitary-ware-bathroom-fittings" element={
+          <SanitaryWareBathroomFittings 
+            onProductClick={goToDetails} 
+            title="Sanitary Ware & Bathroom Fittings"
+            highlightWord="Fittings"
+            description="Premium sanitary fixtures, elegant wash basins, modern water closets, designer faucets, shower systems, and luxury bathroom accessories engineered for style, hygiene, and lasting durability."
+          />
+        } />
+        <Route path="/sanitary-ware" element={
+          <SanitaryWareBathroomFittings 
+            onProductClick={goToDetails} 
+            title="Sanitary Ware & Bathroom Fittings"
+            highlightWord="Fittings"
+            description="Premium sanitary fixtures, elegant wash basins, modern water closets, designer faucets, shower systems, and luxury bathroom accessories engineered for style, hygiene, and lasting durability."
+          />
+        } />
+        <Route path="/bathroom-fittings" element={
+          <SanitaryWareBathroomFittings 
+            onProductClick={goToDetails} 
+            title="Sanitary Ware & Bathroom Fittings"
+            highlightWord="Fittings"
+            description="Premium sanitary fixtures, elegant wash basins, modern water closets, designer faucets, shower systems, and luxury bathroom accessories engineered for style, hygiene, and lasting durability."
           />
         } />
         <Route path="/building-materials" element={
-          <PlumbingMaterials 
+          <BuildingMaterials 
             onProductClick={goToDetails} 
             title="Building Materials & Supplies"
             highlightWord="Supplies"
@@ -229,23 +273,23 @@ function AppContent() {
           />
         } />
         <Route path="/home-automation" element={
-          <HomeAutomation 
+          <SwitchgearControlPanelProducts 
             onProductClick={goToDetails} 
-            title="Home Automation Solutions"
-            highlightWord="Solutions"
+            title="Switchgear & Control Panel Products"
+            highlightWord="Products"
             description="Intelligent smart living solutions, automation controllers, digital relays, and connected panels for modern residential and commercial control."
           />
         } />
         <Route path="/smart-home" element={
-          <HomeAutomation 
+          <SwitchgearControlPanelProducts 
             onProductClick={goToDetails} 
-            title="Home Automation Solutions"
-            highlightWord="Solutions"
+            title="Switchgear & Control Panel Products"
+            highlightWord="Products"
             description="Intelligent smart living solutions, automation controllers, digital relays, and connected panels for modern residential and commercial control."
           />
         } />
         <Route path="/switchgear-control-panel-products" element={
-          <HomeAutomation 
+          <SwitchgearControlPanelProducts 
             onProductClick={goToDetails} 
             title="Switchgear & Control Panel Products"
             highlightWord="Products"
@@ -253,7 +297,7 @@ function AppContent() {
           />
         } />
         <Route path="/switchgear" element={
-          <HomeAutomation 
+          <SwitchgearControlPanelProducts 
             onProductClick={goToDetails} 
             title="Switchgear & Control Panel Products"
             highlightWord="Products"
@@ -347,6 +391,8 @@ function AppContent() {
         goToElectricalAccessories={goToElectricalAccessories} 
         goToPlumbingMaterials={goToPlumbingMaterials}
         goToHomeAutomation={goToHomeAutomation}
+        goToSanitaryWareBathroomFittings={goToSanitaryWareBathroomFittings}
+        goToPlumbingFittings={goToPlumbingFittings}
       />
     </>
   )

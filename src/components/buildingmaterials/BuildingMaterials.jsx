@@ -1,8 +1,8 @@
 import React from 'react';
 import CategoryProductPage from '../common/CategoryProductPage';
-import './PlumbingMaterials.css';
+import './BuildingMaterials.css';
 
-const PlumbingMaterials = ({ 
+const BuildingMaterials = ({ 
   onProductClick,
   title = "Building Materials",
   highlightWord = "Materials",
@@ -20,4 +20,5 @@ const PlumbingMaterials = ({
   );
 };
 
-export default PlumbingMaterials;
+export const PlumbingMaterials = BuildingMaterials;
+export default BuildingMaterials;

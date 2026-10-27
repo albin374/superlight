@@ -1,4 +1,5 @@
-.plumbing-materials-page {
+.switchgear-control-panel-products-page,
+.home-automation-page {
   width: 100%;
   overflow-x: hidden;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -7,12 +8,13 @@
 }
 
 /* Hero Showcase Banner */
-.pm-hero-banner {
+.scp-hero-banner,
+.ha-hero-banner {
   position: relative;
   width: 100%;
   min-height: 480px;
   background-color: #0b122c;
-  background-image: url('/Modern Hardware Showroom Display.png');
+  background-image: url('/Modern Electrical Switchgear Showroom.png');
   background-position: right center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -21,7 +23,7 @@
   overflow: hidden;
 }
 
-.pm-hero-overlay {
+.ha-hero-overlay {
   position: absolute;
   top: 0;
   left: 0;
@@ -29,16 +31,16 @@
   width: 100%;
   background: linear-gradient(
     90deg,
-    rgba(11, 18, 44, 0.90) 0%,
-    rgba(11, 18, 44, 0.75) 30%,
-    rgba(11, 18, 44, 0.38) 55%,
-    rgba(11, 18, 44, 0.08) 80%
+    rgba(11, 18, 44, 0.88) 0%,
+    rgba(11, 18, 44, 0.72) 30%,
+    rgba(11, 18, 44, 0.35) 55%,
+    rgba(11, 18, 44, 0.05) 80%
   );
   z-index: 1;
   pointer-events: none;
 }
 
-.pm-hero-container {
+.ha-hero-container {
   position: relative;
   z-index: 2;
   width: 100%;
@@ -47,13 +49,13 @@
   padding: 80px 24px;
 }
 
-.pm-hero-content {
-  max-width: 780px;
+.ha-hero-content {
+  max-width: 660px;
   text-align: left;
 }
 
-.pm-hero-title {
-  font-size: 52px;
+.ha-hero-title {
+  font-size: 56px;
   font-weight: 850;
   color: #ffffff;
   line-height: 1.15;
@@ -67,7 +69,7 @@
   color: #e6005c;
 }
 
-.pm-hero-desc {
+.ha-hero-desc {
   font-size: 16px;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.9);
@@ -79,22 +81,22 @@
 }
 
 /* Products Section After Banner */
-.pm-products-section {
+.ha-products-section {
   padding: 60px 0 90px 0;
   background-color: #fafbfc;
 }
 
-.pm-products-container {
+.ha-products-container {
   max-width: 1350px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-.pm-products-header {
+.ha-products-header {
   margin-bottom: 32px;
 }
 
-.pm-section-title {
+.ha-section-title {
   color: #e6005c;
   font-size: 32px;
   font-weight: 800;
@@ -105,14 +107,14 @@
 }
 
 /* Products Grid */
-.pm-products-grid {
+.ha-products-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
 
 /* Product Card */
-.pm-product-card {
+.ha-product-card {
   position: relative;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
@@ -125,14 +127,14 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
-.pm-product-card:hover {
+.ha-product-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
   border-color: #cbd5e1;
 }
 
 /* Heart / Wishlist Button */
-.pm-heart-btn {
+.ha-heart-btn {
   position: absolute;
   top: 14px;
   right: 14px;
@@ -150,19 +152,19 @@
   padding: 0;
 }
 
-.pm-heart-btn:hover {
+.ha-heart-btn:hover {
   background: #fff;
   border-color: #e6005c;
   transform: scale(1.08);
 }
 
-.pm-heart-btn.active {
+.ha-heart-btn.active {
   background: #fff1f6;
   border-color: #e6005c;
 }
 
 /* Product Image */
-.pm-product-image-wrapper {
+.ha-product-image-wrapper {
   height: 200px;
   display: flex;
   align-items: center;
@@ -174,25 +176,25 @@
   border-radius: 8px;
 }
 
-.pm-product-image {
+.ha-product-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
 }
 
-.pm-product-card:hover .pm-product-image {
+.ha-product-card:hover .ha-product-image {
   transform: scale(1.06);
 }
 
 /* Product Details */
-.pm-product-details {
+.ha-product-details {
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-.pm-product-brand {
+.ha-product-brand {
   font-size: 11.5px;
   font-weight: 750;
   color: #64748b;
@@ -201,7 +203,7 @@
   margin-bottom: 4px;
 }
 
-.pm-product-name {
+.ha-product-name {
   color: #1e293b;
   font-size: 14.5px;
   font-weight: 600;
@@ -211,44 +213,44 @@
   flex: 1;
 }
 
-.pm-product-card:hover .pm-product-name {
+.ha-product-card:hover .ha-product-name {
   color: #e6005c;
 }
 
 /* Rating */
-.pm-product-rating {
+.ha-product-rating {
   display: flex;
   align-items: center;
   gap: 6px;
   margin-bottom: 12px;
 }
 
-.pm-stars {
+.ha-stars {
   display: flex;
   gap: 2px;
 }
 
-.pm-reviews-count {
+.ha-reviews-count {
   font-size: 12px;
   color: #94a3b8;
   font-weight: 500;
 }
 
 /* Price */
-.pm-price-row {
+.ha-price-row {
   display: flex;
   align-items: baseline;
   gap: 10px;
   margin-bottom: 16px;
 }
 
-.pm-product-price {
+.ha-product-price {
   color: #e6005c;
   font-size: 19px;
   font-weight: 800;
 }
 
-.pm-product-old-price {
+.ha-product-old-price {
   color: #94a3b8;
   font-size: 13.5px;
   text-decoration: line-through;
@@ -256,7 +258,7 @@
 }
 
 /* Add to Cart */
-.pm-add-to-cart-btn {
+.ha-add-to-cart-btn {
   width: 100%;
   padding: 10px 0;
   background-color: #ffffff;
@@ -273,13 +275,13 @@
   transition: all 0.2s ease;
 }
 
-.pm-add-to-cart-btn:hover {
+.ha-add-to-cart-btn:hover {
   background-color: #e6005c;
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(230, 0, 92, 0.25);
 }
 
-.pm-add-to-cart-btn.added {
+.ha-add-to-cart-btn.added {
   background-color: #10b981;
   border-color: #10b981;
   color: #ffffff;
@@ -287,32 +289,32 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .pm-hero-title {
-    font-size: 40px;
+  .ha-hero-title {
+    font-size: 44px;
   }
-  .pm-products-grid {
+  .ha-products-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 768px) {
-  .pm-hero-banner {
+  .ha-hero-banner {
     min-height: 360px;
     background-position: center;
   }
-  .pm-hero-overlay {
+  .ha-hero-overlay {
     background: rgba(11, 18, 44, 0.88);
   }
-  .pm-hero-container {
+  .ha-hero-container {
     padding: 60px 20px;
   }
-  .pm-hero-title {
-    font-size: 32px;
+  .ha-hero-title {
+    font-size: 34px;
   }
-  .pm-section-title {
+  .ha-section-title {
     font-size: 26px;
   }
-  .pm-products-grid {
+  .ha-products-grid {
     grid-template-columns: 1fr;
   }
 }

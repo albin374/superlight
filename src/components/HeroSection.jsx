@@ -384,8 +384,16 @@ const HeroSection = ({
     else if (mainSlug.includes('light') || mainSlug.includes('lamp') || mainName.includes('light') || mainName.includes('lamp') || mainName.includes('led')) {
       basePath = '/led-lighting-special-lamp';
     }
-    // 5. Building Materials & Supplies
-    else if (mainSlug.includes('building') || mainName.includes('building') || mainSlug.includes('plumb') || mainName.includes('plumb')) {
+    // 5. Sanitary Ware & Bathroom Fittings
+    else if (mainSlug.includes('sanitary') || mainName.includes('sanitary') || mainSlug.includes('bathroom') || mainName.includes('bathroom')) {
+      basePath = '/sanitary-ware-bathroom-fittings';
+    }
+    // 6. Plumbing Fittings
+    else if (mainSlug.includes('plumb') || mainName.includes('plumb')) {
+      basePath = '/plumbing-fittings';
+    }
+    // 7. Building Materials & Supplies
+    else if (mainSlug.includes('building') || mainName.includes('building')) {
       basePath = '/building-materials';
     }
     // 6. Safety Products

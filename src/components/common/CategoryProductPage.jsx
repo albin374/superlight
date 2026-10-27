@@ -65,9 +65,23 @@ const CATEGORY_DEFAULT_SUBCATEGORIES = {
     { id: 'paints-adjustments', name: 'Paints & Adjustments' },
     { id: 'steel-nail', name: 'Steel Nail' },
     { id: 'bolts-nuts', name: 'Bolts &  Nuts' },
+  ],
+  sanitary: [
+    { id: 'wash-basins-sinks', name: 'Wash Basins & Sinks' },
+    { id: 'water-closets-toilets', name: 'Water Closets & Toilets' },
+    { id: 'faucets-mixers', name: 'Faucets & Mixers' },
+    { id: 'shower-systems', name: 'Shower Systems & Kits' },
+    { id: 'bathroom-accessories', name: 'Bathroom Accessories' },
+    { id: 'drainage-waste-fittings', name: 'Drainage & Waste Fittings' },
+  ],
+  plumbing: [
     { id: 'upvc-pipes-fittings', name: 'UPVC Pipes & Fittings' },
+    { id: 'cpvc-ppr-pipes-fittings', name: 'CPVC & PPR Pipes & Fittings' },
     { id: 'brass-valves-bibcocks', name: 'Brass Valves & Bibcocks' },
-    { id: 'sanitary-ware-sinks', name: 'Sanitary Ware & Sinks' },
+    { id: 'gate-ball-valves', name: 'Gate & Ball Valves' },
+    { id: 'pipe-clamps-hangers', name: 'Pipe Clamps & Hangers' },
+    { id: 'water-tanks-accessories', name: 'Water Tanks & Accessories' },
+    { id: 'flexible-hoses-connectors', name: 'Flexible Hoses & Connectors' },
   ],
   safety: [
     { id: 'helmets', name: 'Helmets' },
@@ -93,16 +107,91 @@ const CATEGORY_DEFAULT_SUBCATEGORIES = {
   ]
 };
 
+const KNOWN_CATEGORY_IDS = {
+  wires: 5,
+  lighting: 8,
+  switches: 10,
+  switchgear: 12,
+  building: 14,
+  safety: 16,
+  ac: 18,
+  sanitary: 80,
+  plumbing: 90
+};
+
+const isOtherCategorySub = (subNameOrSlug, currentKey) => {
+  if (!subNameOrSlug) return false;
+  const s = String(subNameOrSlug).toLowerCase().trim().replace(/[^a-z0-9]/g, '');
+  if (!s) return false;
+
+  for (const [key, subList] of Object.entries(CATEGORY_DEFAULT_SUBCATEGORIES)) {
+    if (key !== currentKey) {
+      for (const d of subList) {
+        const dName = d.name.toLowerCase().trim().replace(/[^a-z0-9]/g, '');
+        const dId = d.id.toLowerCase().trim().replace(/[^a-z0-9]/g, '');
+        if (s === dName || s === dId) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+};
+
 const getCategoryKey = (str) => {
-  const s = (str || '').toLowerCase();
-  if (s.includes('switchgear') || s.includes('control-panel') || s.includes('control panel') || s.includes('automation')) return 'switchgear';
-  if (s.includes('lighting') || s.includes('lamp') || s.includes('led') || s.includes('light')) return 'lighting';
-  if (s.includes('socket') || (s.includes('switch') && !s.includes('switchgear')) || s.includes('accessories')) return 'switches';
-  if (s.includes('wire') || s.includes('cable')) return 'wires';
-  if (s.includes('building') || s.includes('plumb')) return 'building';
-  if (s.includes('safety') || s.includes('ppe')) return 'safety';
-  if (s.includes('ac-') || s.includes('spair') || s.includes('spare') || s.includes('air conditioning')) return 'ac';
-  if (s.includes('adhesiv') || s.includes('tool') || s.includes('hardware')) return 'tools';
+  if (!str) return '';
+  const s = String(str).toLowerCase().trim();
+
+  // 1. Switchgear & Control Panel Products (checked before switches because switchgear has "switch")
+  if (s.includes('switchgear') || s.includes('control-panel') || s.includes('control panel') || s.includes('automation') || s.includes('mcb') || s.includes('mccb')) {
+    return 'switchgear';
+  }
+
+  // 2. Sanitary Ware & Bathroom Fittings (checked before plumbing)
+  if (s.includes('sanitary') || s.includes('bathroom') || s.includes('wash-basin') || s.includes('water-closet') || s.includes('toilet') || s.includes('faucet') || s.includes('shower')) {
+    return 'sanitary';
+  }
+
+  // 3. Plumbing Fittings (distinct from sanitary ware and general building materials)
+  if (s.includes('plumbing') || s.includes('plumb') || s.includes('bibcock') || s.includes('ball-valve') || s.includes('gate-valve') || s.includes('water-tank')) {
+    return 'plumbing';
+  }
+
+  // 4. LED Lighting & Special Lamp
+  if (s.includes('lighting') || s.includes('lamp') || s.includes('led') || s.includes('floodlight') || s.includes('downlight') || s.includes('spotlight') || s.includes('light')) {
+    return 'lighting';
+  }
+
+  // 5. Switches, Sockets & Electrical Accessories (checked after sanitary/plumbing)
+  if (s.includes('socket') || (s.includes('switch') && !s.includes('switchgear')) || s.includes('electrical-accessories') || s.includes('electrical accessories') || s.includes('door-bell') || s.includes('chime')) {
+    return 'switches';
+  }
+
+  // 6. Wires & Cables (checked before building to prevent "building wires" collision)
+  if (s.includes('wire') || s.includes('cable') || s.includes('conduit') || s.includes('trunking')) {
+    return 'wires';
+  }
+
+  // 7. Safety Products
+  if (s.includes('safety') || s.includes('ppe') || s.includes('helmet') || s.includes('glove') || s.includes('goggle') || s.includes('mask') || s.includes('vest')) {
+    return 'safety';
+  }
+
+  // 8. AC Spare Parts & HVAC
+  if (s.includes('spare') || s.includes('spair') || s.includes('hvac') || s.includes('compressor') || s.includes('refrigerant') || s.includes('capacitor') || s === 'ac' || s.startsWith('ac-') || s.includes('-ac-') || s.endsWith('-ac') || /\bac\b/i.test(s)) {
+    return 'ac';
+  }
+
+  // 9. Adhesives, Tools & Hardware
+  if (s.includes('adhesiv') || s.includes('tool') || s.includes('hardware') || s.includes('sealant') || s.includes('fastener')) {
+    return 'tools';
+  }
+
+  // 10. Building Materials
+  if (s.includes('building') || s.includes('buliding') || s.includes('cement') || s.includes('gypsum') || s.includes('steel-nail') || s.includes('bolt') || s.includes('paint')) {
+    return 'building';
+  }
+
   return '';
 };
 
@@ -227,42 +316,102 @@ const CategoryProductPage = ({
     return getCategoryKey(currentPath) || getCategoryKey(categoryName) || 'wires';
   }, [currentPath, categoryName]);
 
+  // Identify matching main category from apiCategories strictly
+  const matchingMainCat = useMemo(() => {
+    if (!Array.isArray(apiCategories) || apiCategories.length === 0) return null;
+    const cleanPath = (currentPath || '').replace(/^\//, '').replace(/\/$/, '').toLowerCase().trim();
+    const targetCat = (categoryName || '').toLowerCase().trim();
+    const targetId = KNOWN_CATEGORY_IDS[pageCategoryKey];
+
+    // 1. Exact ID match
+    if (targetId) {
+      const byId = apiCategories.find(c => Number(c.id) === targetId);
+      if (byId) return byId;
+    }
+
+    // 2. Exact slug match
+    if (cleanPath) {
+      const bySlug = apiCategories.find(c => (c.slug || '').toLowerCase().trim() === cleanPath);
+      if (bySlug) return bySlug;
+    }
+
+    // 3. Exact name match
+    if (targetCat) {
+      const byName = apiCategories.find(c => (c.name || '').toLowerCase().trim() === targetCat);
+      if (byName) return byName;
+    }
+
+    // 4. Exact category key match
+    const byKey = apiCategories.find(c => {
+      const key = getCategoryKey(c.slug) || getCategoryKey(c.name);
+      return key && key === pageCategoryKey;
+    });
+    if (byKey) return byKey;
+
+    return null;
+  }, [apiCategories, currentPath, categoryName, pageCategoryKey]);
+
+  // Strict product matching ensuring zero cross-category pollution
   const isMatchingThisPage = (p) => {
     if (!p) return false;
-    const pCatName = (p.category_name || p.name || '').toLowerCase();
-    const pCatSlug = (p.category_slug || p.slug || '').toLowerCase();
-    const pSubName = (p.subcategory_name || '').toLowerCase();
-    const pSubSlug = (p.subcategory_slug || '').toLowerCase();
-    const pName = (p.name || '').toLowerCase();
 
-    const itemKey = getCategoryKey(pCatSlug) || 
-                    getCategoryKey(pCatName) || 
-                    getCategoryKey(pSubSlug) || 
-                    getCategoryKey(pSubName) || 
-                    getCategoryKey(pName);
-
-    if (itemKey && pageCategoryKey && itemKey === pageCategoryKey) {
-      return true;
+    // 1. Check category_id against known main category
+    if (p.category_id !== undefined && p.category_id !== null) {
+      const numId = Number(p.category_id);
+      if (matchingMainCat && Number(matchingMainCat.id) > 0) {
+        if (numId === Number(matchingMainCat.id)) return true;
+        // If product has a different valid category_id, it belongs to another category
+        if (numId > 0 && Object.values(KNOWN_CATEGORY_IDS).includes(numId)) {
+          return false;
+        }
+      } else if (KNOWN_CATEGORY_IDS[pageCategoryKey]) {
+        if (numId === KNOWN_CATEGORY_IDS[pageCategoryKey]) return true;
+        if (numId > 0 && Object.values(KNOWN_CATEGORY_IDS).includes(numId)) {
+          return false;
+        }
+      }
     }
 
-    const cleanPath = currentPath.replace(/^\//, '').replace(/\/$/, '');
-    if (cleanPath && (
-      pCatSlug === cleanPath || pCatSlug.includes(cleanPath) || cleanPath.includes(pCatSlug) ||
-      pSubSlug === cleanPath || pSubSlug.includes(cleanPath) || cleanPath.includes(pSubSlug)
-    )) {
-      return true;
+    // 2. Check category_slug or category_name
+    const pCatSlug = (p.category_slug || '').toLowerCase().trim();
+    const pCatName = (p.category_name || p.category || '').toLowerCase().trim();
+
+    if (pCatSlug) {
+      const k = getCategoryKey(pCatSlug);
+      if (k) return k === pageCategoryKey;
+    }
+    if (pCatName) {
+      const k = getCategoryKey(pCatName);
+      if (k) return k === pageCategoryKey;
+      if (categoryName && pCatName === categoryName.toLowerCase().trim()) return true;
     }
 
-    const target = (categoryName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    const cleanCat = pCatName.replace(/[^a-z0-9]/g, '');
-    const cleanSlug = pCatSlug.replace(/[^a-z0-9]/g, '');
-    const cleanSub = pSubName.replace(/[^a-z0-9]/g, '');
-    const cleanSubSlug = pSubSlug.replace(/[^a-z0-9]/g, '');
+    // 3. Check subcategory
+    const pSubSlug = (p.subcategory_slug || '').toLowerCase().trim();
+    const pSubName = (p.subcategory_name || p.subcategory || '').toLowerCase().trim();
 
-    if (target && cleanCat && (target.includes(cleanCat) || cleanCat.includes(target))) return true;
-    if (target && cleanSlug && (target.includes(cleanSlug) || cleanSlug.includes(target))) return true;
-    if (target && cleanSub && (target.includes(cleanSub) || cleanSub.includes(target))) return true;
-    if (target && cleanSubSlug && (target.includes(cleanSubSlug) || cleanSubSlug.includes(target))) return true;
+    if (pSubName && isOtherCategorySub(pSubName, pageCategoryKey)) {
+      return false;
+    }
+    if (pSubSlug && isOtherCategorySub(pSubSlug, pageCategoryKey)) {
+      return false;
+    }
+
+    if (pSubSlug) {
+      const k = getCategoryKey(pSubSlug);
+      if (k) return k === pageCategoryKey;
+    }
+    if (pSubName) {
+      const k = getCategoryKey(pSubName);
+      if (k) return k === pageCategoryKey;
+    }
+
+    // 4. Fallback to product name keyword only if product category was unassigned
+    const pName = (p.name || '').toLowerCase().trim();
+    const nameKey = getCategoryKey(pName);
+    if (nameKey) {
+      return nameKey === pageCategoryKey;
+    }
 
     return false;
   };
@@ -303,7 +452,7 @@ const CategoryProductPage = ({
           isDbProduct: true
         };
       });
-  }, [dbProducts, categoryName, currentPath, pageCategoryKey]);
+  }, [dbProducts, categoryName, currentPath, pageCategoryKey, matchingMainCat]);
 
   // Live products catalog strictly from database (no static products)
   const combinedProducts = useMemo(() => {
@@ -330,68 +479,69 @@ const CategoryProductPage = ({
     const list = [{ id: 'all', name: 'All Products', count: combinedProducts.length }];
     const subMap = new Map();
 
-    // 1. First, populate from matching API main category from backend
-    const cleanPath = (currentPath || '').replace(/^\//, '').replace(/\/$/, '').toLowerCase();
-    const targetCat = (categoryName || '').toLowerCase().trim();
-    const matchingMainCat = apiCategories.find(c => {
-      if (!c) return false;
-      const cSlug = (c.slug || '').toLowerCase();
-      const cName = (c.name || '').toLowerCase();
-      if (cleanPath && (cSlug === cleanPath || cleanPath.includes(cSlug) || cSlug.includes(cleanPath))) return true;
-      if (targetCat && (cName === targetCat || cName.includes(targetCat) || targetCat.includes(cName))) return true;
-      return isMatchingThisPage(c);
-    });
-
+    // 1. Populate strictly from matchingMainCat subcategories from database
     if (matchingMainCat && Array.isArray(matchingMainCat.subcategories) && matchingMainCat.subcategories.length > 0) {
       matchingMainCat.subcategories.forEach(s => {
-        const key = (s.name || '').toLowerCase().trim();
-        if (key) {
+        // Must belong to this main category
+        if (!s.parent_id || Number(s.parent_id) === Number(matchingMainCat.id)) {
+          const rawName = (s.name || '').trim();
+          const key = rawName.toLowerCase();
+          // Never allow subcategories from other main categories
+          if (key && !isOtherCategorySub(key, pageCategoryKey)) {
+            subMap.set(key, {
+              id: s.slug || key.replace(/[^a-z0-9]+/g, '-'),
+              name: rawName.toUpperCase()
+            });
+          }
+        }
+      });
+    }
+
+    // 2. If subMap is empty (API not loaded or DB category has no subcategories in DB table),
+    // load the authoritative default subcategories for this category ONLY
+    if (subMap.size === 0) {
+      const defaults = CATEGORY_DEFAULT_SUBCATEGORIES[pageCategoryKey] || [];
+      defaults.forEach(d => {
+        const rawName = d.name.trim();
+        const key = rawName.toLowerCase();
+        if (!subMap.has(key)) {
           subMap.set(key, {
-            id: s.slug || key.replace(/[^a-z0-9]+/g, '-'),
-            name: (s.name || '').trim().toUpperCase()
+            id: d.id,
+            name: rawName.toUpperCase()
           });
         }
       });
     }
 
-    // 2. If API hasn't loaded or category had no subcategories in DB, use default subcategories for this category
-    if (subMap.size === 0) {
-      const defaults = CATEGORY_DEFAULT_SUBCATEGORIES[pageCategoryKey] || [];
-      defaults.forEach(d => {
-        const key = d.name.toLowerCase().trim();
-        subMap.set(key, {
-          id: d.id,
-          name: d.name
-        });
-      });
-    }
-
-    // 3. For any DB product belonging to this category, if it has a subcategory not in map, add it
+    // 3. For any DB product strictly belonging to this category, if it has a custom subcategory
+    // that does NOT belong to any other main category, allow it
     formattedDbProducts.forEach(p => {
-      if (p.subcategory && p.subcategory.trim()) {
-        const key = p.subcategory.toLowerCase().trim();
-        if (!subMap.has(key)) {
+      const subName = (p.subcategory_name || p.subcategory || '').trim();
+      if (subName) {
+        const key = subName.toLowerCase();
+        if (!subMap.has(key) && !isOtherCategorySub(key, pageCategoryKey)) {
           subMap.set(key, {
-            id: key.replace(/[^a-z0-9]+/g, '-'),
-            name: p.subcategory.trim()
+            id: p.subcategory_slug || key.replace(/[^a-z0-9]+/g, '-'),
+            name: subName.toUpperCase()
           });
         }
       }
     });
 
-    // 4. Calculate counts for each subcategory
+    // 4. Calculate accurate product counts for each subcategory
     subMap.forEach(s => {
       const count = combinedProducts.filter(p => {
-        if (!p.subcategory) return false;
-        const pSub = p.subcategory.toLowerCase().trim();
+        const pSub = (p.subcategory || p.subcategory_name || '').toLowerCase().trim();
+        const pSubSlug = (p.subcategory_slug || '').toLowerCase().trim();
         const sName = s.name.toLowerCase().trim();
-        return pSub === sName || pSub.includes(sName) || sName.includes(pSub);
+        const sId = (s.id || '').toLowerCase().trim();
+        return pSub === sName || pSubSlug === sId || (sName && pSub.includes(sName)) || (pSub && sName.includes(pSub));
       }).length;
       list.push({ ...s, count });
     });
 
     return list;
-  }, [combinedProducts, formattedDbProducts, apiCategories, pageCategoryKey, isMatchingThisPage]);
+  }, [combinedProducts, formattedDbProducts, matchingMainCat, pageCategoryKey]);
 
   // Dynamic Brands list (strictly from backend apiBrands)
   const dynamicBrands = useMemo(() => {

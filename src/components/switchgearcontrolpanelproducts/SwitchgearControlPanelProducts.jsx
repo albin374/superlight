@@ -1,8 +1,8 @@
 import React from 'react';
 import CategoryProductPage from '../common/CategoryProductPage';
-import './HomeAutomation.css';
+import './SwitchgearControlPanelProducts.css';
 
-const HomeAutomation = ({ 
+const SwitchgearControlPanelProducts = ({ 
   onProductClick,
   title = "Switchgear & Control Panel Products",
   highlightWord = "Products",
@@ -20,4 +20,5 @@ const HomeAutomation = ({
   );
 };
 
-export default HomeAutomation;
+export const HomeAutomation = SwitchgearControlPanelProducts;
+export default SwitchgearControlPanelProducts;

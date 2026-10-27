@@ -67,7 +67,24 @@ export const ALL_CATEGORIES = [
   { id: 'sub-71', name: 'Blower motor', slug: 'blower-motor', path: '/ac-spare-parts?sub=blower-motor', parentName: 'AC Spair Parts', isMain: false },
   { id: 'sub-72', name: 'PCB Control Board', slug: 'pcb-control-board', path: '/ac-spare-parts?sub=pcb-control-board', parentName: 'AC Spair Parts', isMain: false },
   { id: 'sub-73', name: 'Copper pipe', slug: 'copper-pipe', path: '/ac-spare-parts?sub=copper-pipe', parentName: 'AC Spair Parts', isMain: false },
-  { id: 'sub-74', name: 'Temperature sensor & Thermistor', slug: 'temperature-sensor-thermistor', path: '/ac-spare-parts?sub=temperature-sensor-thermistor', parentName: 'AC Spair Parts', isMain: false }
+  { id: 'sub-74', name: 'Temperature sensor & Thermistor', slug: 'temperature-sensor-thermistor', path: '/ac-spare-parts?sub=temperature-sensor-thermistor', parentName: 'AC Spair Parts', isMain: false },
+
+  // 8. Sanitary Ware & Bathroom Fittings
+  { id: 'cat-80', name: 'Sanitary Ware & Bathroom Fittings', slug: 'sanitary-ware-bathroom-fittings', path: '/sanitary-ware-bathroom-fittings', isMain: true },
+  { id: 'sub-81', name: 'Wash Basins & Sinks', slug: 'wash-basins-sinks', path: '/sanitary-ware-bathroom-fittings?sub=wash-basins-sinks', parentName: 'Sanitary Ware & Bathroom Fittings', isMain: false },
+  { id: 'sub-82', name: 'Water Closets & Toilets', slug: 'water-closets-toilets', path: '/sanitary-ware-bathroom-fittings?sub=water-closets-toilets', parentName: 'Sanitary Ware & Bathroom Fittings', isMain: false },
+  { id: 'sub-83', name: 'Faucets & Mixers', slug: 'faucets-mixers', path: '/sanitary-ware-bathroom-fittings?sub=faucets-mixers', parentName: 'Sanitary Ware & Bathroom Fittings', isMain: false },
+  { id: 'sub-84', name: 'Shower Systems & Kits', slug: 'shower-systems', path: '/sanitary-ware-bathroom-fittings?sub=shower-systems', parentName: 'Sanitary Ware & Bathroom Fittings', isMain: false },
+  { id: 'sub-85', name: 'Bathroom Accessories', slug: 'bathroom-accessories', path: '/sanitary-ware-bathroom-fittings?sub=bathroom-accessories', parentName: 'Sanitary Ware & Bathroom Fittings', isMain: false },
+
+  // 9. Plumbing Fittings
+  { id: 'cat-90', name: 'Plumbing Fittings', slug: 'plumbing-fittings', path: '/plumbing-fittings', isMain: true },
+  { id: 'sub-91', name: 'UPVC Pipes & Fittings', slug: 'upvc-pipes-fittings', path: '/plumbing-fittings?sub=upvc-pipes-fittings', parentName: 'Plumbing Fittings', isMain: false },
+  { id: 'sub-92', name: 'CPVC & PPR Pipes & Fittings', slug: 'cpvc-ppr-pipes-fittings', path: '/plumbing-fittings?sub=cpvc-ppr-pipes-fittings', parentName: 'Plumbing Fittings', isMain: false },
+  { id: 'sub-93', name: 'Brass Valves & Bibcocks', slug: 'brass-valves-bibcocks', path: '/plumbing-fittings?sub=brass-valves-bibcocks', parentName: 'Plumbing Fittings', isMain: false },
+  { id: 'sub-94', name: 'Gate & Ball Valves', slug: 'gate-ball-valves', path: '/plumbing-fittings?sub=gate-ball-valves', parentName: 'Plumbing Fittings', isMain: false },
+  { id: 'sub-95', name: 'Pipe Clamps & Hangers', slug: 'pipe-clamps-hangers', path: '/plumbing-fittings?sub=pipe-clamps-hangers', parentName: 'Plumbing Fittings', isMain: false },
+  { id: 'sub-96', name: 'Water Tanks & Accessories', slug: 'water-tanks-accessories', path: '/plumbing-fittings?sub=water-tanks-accessories', parentName: 'Plumbing Fittings', isMain: false }
 ];
 
 // Standard comprehensive Brands
@@ -132,11 +149,13 @@ export function getCategoryPath(cat) {
   }
 
   // Main Categories
+  if (slug.includes('sanitary') || name.includes('sanitary') || slug.includes('bathroom') || name.includes('bathroom')) return '/sanitary-ware-bathroom-fittings';
+  if (slug.includes('plumbing') || slug.includes('plumb') || name.includes('plumbing') || name.includes('plumb')) return '/plumbing-fittings';
   if (slug.includes('switchgear') || name.includes('switchgear')) return '/switchgear-control-panel-products';
   if (slug.includes('switches') || slug.includes('switch') || slug.includes('socket') || slug.includes('electrical-accessories') || slug.includes('accessories') || name.includes('switch') || name.includes('socket') || name.includes('accessories')) return '/switches-sockets-electrical-accessories';
   if (slug.includes('wire') || slug.includes('cable') || name.includes('cable') || name.includes('wire')) return '/wires-cables';
   if (slug.includes('light') || slug.includes('lamp') || name.includes('light') || name.includes('lamp') || name.includes('led')) return '/led-lighting-special-lamp';
-  if (slug.includes('building') || slug.includes('plumb') || name.includes('building') || name.includes('plumb')) return '/building-materials';
+  if (slug.includes('building') || name.includes('building')) return '/building-materials';
   if (slug.includes('safety') || name.includes('safety')) return '/safety-products';
   if (slug.includes('spare') || slug.includes('spair') || slug.includes('hvac') || slug === 'ac' || slug.startsWith('ac-') || name.includes('spare') || name.includes('spair') || name.includes('hvac') || /\bac\b/i.test(name)) return '/ac-spare-parts';
   if (slug.includes('tool') || slug.includes('hardw') || slug.includes('adhes') || name.includes('tool') || name.includes('hardware')) return '/adhesives-tools-hardware';

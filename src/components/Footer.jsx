@@ -54,6 +54,8 @@ const Footer = ({ goToCompanyOverview }) => {
               <li><a href="/switches-sockets-electrical-accessories" onClick={(e) => handleNav(e, '/switches-sockets-electrical-accessories')}>Electrical Accessories</a></li>
               <li><a href="/switchgear-control-panel-products" onClick={(e) => handleNav(e, '/switchgear-control-panel-products')}>Switchgear & Control Panels</a></li>
               <li><a href="/building-materials" onClick={(e) => handleNav(e, '/building-materials')}>Building Materials</a></li>
+              <li><a href="/sanitary-ware-bathroom-fittings" onClick={(e) => handleNav(e, '/sanitary-ware-bathroom-fittings')}>Sanitary Ware & Bathroom Fittings</a></li>
+              <li><a href="/plumbing-fittings" onClick={(e) => handleNav(e, '/plumbing-fittings')}>Plumbing Fittings</a></li>
               <li><a href="/safety-products" onClick={(e) => handleNav(e, '/safety-products')}>Safety Products</a></li>
               <li><a href="/ac-spare-parts" onClick={(e) => handleNav(e, '/ac-spare-parts')}>AC Spare Parts</a></li>
             </ul>
