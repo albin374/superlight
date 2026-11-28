@@ -128,7 +128,7 @@ const WhatsAppOrderModal = ({ isOpen, product, onClose }) => {
 `*NEW ORDER INQUIRY - SUPER LIGHT*
 *Order Number:* #${orderNumber}
 --------------------------------
-*Product:* ${productDisplayName}
+*Product Name:* ${productDisplayName}
 *Code:* ${productCode}
 *Brand:* ${((product.brand || 'Super Light') || '').toUpperCase()}
 *Price:* ${currencyPrefix}${numericPrice.toFixed(2)}
