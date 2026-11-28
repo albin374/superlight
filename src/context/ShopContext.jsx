@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { getProductCategorySlug, getProductSubcategorySlug } from '../utils/productUrl';
+import { getProductCategorySlug, getProductSubcategorySlug, getProductSku } from '../utils/productUrl';
 
 const ShopContext = createContext(null);
 
@@ -180,6 +180,10 @@ export const ShopProvider = ({ children }) => {
       } else {
         const newItem = {
           id: productId,
+          realId: product.realId || product.id || productId,
+          sku: product.sku || getProductSku(product),
+          code: product.code || '',
+          model: product.model || '',
           name: product.name || 'Electrical Product',
           price: product.price || `AED ${numPrice.toFixed(2)}`,
           numericPrice: numPrice,

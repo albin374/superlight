@@ -595,10 +595,16 @@ const ProductDetails = ({ goHome, product: propProduct, onProductClick }) => {
       <WhatsAppOrderModal 
         isOpen={isWaModalOpen} 
         product={{
+          ...activeProduct,
+          id: currentProductId,
+          sku: displaySku,
           name: pName,
           price: pPrice,
           image: activeImage,
-          brand
+          brand,
+          category_name: resolvedCategoryName,
+          category_slug: resolvedCategorySlug,
+          subcategory_slug: resolvedSubcategorySlug
         }} 
         onClose={() => setIsWaModalOpen(false)} 
       />
