@@ -1864,6 +1864,24 @@ app.put('/api/orders/:id/status', authenticateToken, async (req, res) => {
   }
 });
 
+// DELETE /api/orders/:id
+app.delete('/api/orders/:id', authenticateToken, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const existing = await db.prepare('SELECT id, order_number FROM orders WHERE id = ?').get(id);
+    if (!existing) {
+      return res.status(404).json({ success: false, message: 'Order not found.' });
+    }
+
+    await db.prepare('DELETE FROM orders WHERE id = ?').run(id);
+    await logActivity(req.user.id, 'Deleted Order', `Deleted order ${existing.order_number || `ID ${id}`}`);
+
+    res.json({ success: true, message: 'Order deleted successfully.' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
 /* ==========================================================================
    INQUIRIES / CONTACT MESSAGES
    ========================================================================== */

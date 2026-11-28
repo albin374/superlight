@@ -2383,7 +2383,12 @@ function renderOrdersTable(ordersList) {
       </td>
       <td>${new Date(o.created_at).toLocaleDateString()}</td>
       <td>
-        <span class="status-chip ${(o.status === 'Completed' ? 'delivered' : (o.status || 'pending')).toLowerCase()}">${escapeHtml(o.status === 'Completed' ? 'Delivered' : (o.status || 'Pending'))}</span>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="status-chip ${(o.status === 'Completed' ? 'delivered' : (o.status || 'pending')).toLowerCase()}">${escapeHtml(o.status === 'Completed' ? 'Delivered' : (o.status || 'Pending'))}</span>
+          <button class="btn-icon delete" title="Delete Order" onclick="deleteOrder(${o.id}, '${escapeHtml(o.order_number || '')}')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          </button>
+        </div>
       </td>
     </tr>
   `).join('');
@@ -2409,6 +2414,32 @@ async function updateOrderStatus(orderId, newStatus) {
     }
   } catch (err) {
     showToast('Failed to update order status.', 'error');
+  }
+}
+
+async function deleteOrder(orderId, orderNumber) {
+  const confirmed = await showDeleteConfirm({
+    title: 'Delete Order',
+    message: `Are you sure you want to permanently delete order ${orderNumber ? `#${orderNumber}` : `#${orderId}`}? This action cannot be undone.`,
+    confirmText: 'Delete'
+  });
+  if (!confirmed) return;
+
+  try {
+    const res = await fetch(`${API_BASE}/orders/${orderId}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${authToken}` }
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast('Order deleted successfully.', 'success');
+      loadOrders();
+      loadDashboardStats();
+    } else {
+      showToast(data.message || 'Failed to delete order.', 'error');
+    }
+  } catch (err) {
+    showToast('Failed to delete order.', 'error');
   }
 }
 
