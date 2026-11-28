@@ -80,12 +80,11 @@ const CartPage = ({ onProductClick }) => {
 
     let itemsList = '';
     cart.forEach((item, index) => {
-      const lineTotal = ((item.numericPrice || 0) * (item.quantity || 1)).toFixed(2);
       const categoryLabel = getProductCategoryLabel(item);
       const itemDisplayName = `${categoryLabel ? `${categoryLabel} / ` : ''}${item.name}`;
       const itemCode = (item.code || item.model || item.sku || getProductSku(item) || '').toUpperCase();
       const itemPageUrl = getProductAbsoluteUrl(item);
-      itemsList += `${index + 1}. *${itemDisplayName}*\n   Code: ${itemCode} | Brand: ${item.brand || 'Super Light'} | Qty: ${item.quantity} | Total: AED ${lineTotal}\n   Product Link: ${itemPageUrl}\n`;
+      itemsList += `*${index + 1}. Product Name:* ${itemDisplayName}\n*Code:* ${itemCode}\n*Brand:* ${item.brand || 'Super Light'}\n*Qty:* ${item.quantity}\n*Product Link:* ${itemPageUrl}\n${index < cart.length - 1 ? '\n' : ''}`;
     });
 
     // 1. Record order in backend DB & customer local orders
