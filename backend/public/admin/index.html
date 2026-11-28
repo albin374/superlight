@@ -121,6 +121,11 @@
           <span>Home Banners</span>
           <span id="bannersCountBadge" class="sidebar-pill" style="display: none;">0</span>
         </button>
+
+        <button class="nav-item" data-tab="contact-details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 2 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <span>Contact Details</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -595,6 +600,71 @@
               <div style="font-weight: 600; font-size: 13.5px; color: var(--text-primary); margin-bottom: 4px;">Click to Upload or Drag & Drop Banner Images</div>
               <div style="font-size: 12px; color: var(--text-muted);">Upload up to 6 slides (JPG, PNG, WebP) &bull; Required Aspect Ratio: 2048 &times; 728 for Web View</div>
             </div>
+          </div>
+        </section>
+
+        <!-- TAB 8: OUR CONTACT DETAILS -->
+        <section id="tab-contact-details" class="tab-pane">
+          <div class="section-actions-bar">
+            <div>
+              <p class="section-desc">Update the "Our Contact Details" information shown on your storefront Contact Us page and Footer</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span id="contactDetailsUpdatedAt" style="font-size: 12px; color: var(--text-muted);"></span>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 24px; width: 100%;">
+            <form id="contactDetailsForm" onsubmit="saveContactDetails(event)">
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <label style="margin-bottom: 0;">Phone Numbers <span style="color: #ef4444;">*</span></label>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="addContactPhoneRow()">+ Add Phone</button>
+                  </div>
+                  <div id="contactPhonesList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                  <small style="display: block; margin-top: 4px; color: var(--text-muted); font-size: 12px;">Add one or more phone numbers to display on the Contact Us page and Footer.</small>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="contactWhatsappNumber">WhatsApp Number (Orders &amp; Support) <span style="color: #ef4444;">*</span></label>
+                  <input type="text" id="contactWhatsappNumber" placeholder="+971 54 581 0080" required />
+                  <small style="display: block; margin-top: 4px; color: var(--text-muted); font-size: 12px;">All storefront "Order via WhatsApp" orders will be sent to this number.</small>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="contactEmail">Email Address <span style="color: #ef4444;">*</span></label>
+                  <input type="email" id="contactEmail" placeholder="sales1@superlight.ae" required />
+                </div>
+                <div class="form-group flex-1">
+                  <label for="contactMapUrl">Google Maps Link</label>
+                  <input type="url" id="contactMapUrl" placeholder="https://maps.app.goo.gl/..." />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactAddress">Address <span style="color: #ef4444;">*</span></label>
+                <textarea id="contactAddress" rows="3" placeholder="Superlight Electricals, Rafi Centre,&#10;Naif - Deira, Dubai, UAE" required></textarea>
+                <small style="display: block; margin-top: 4px; color: var(--text-muted); font-size: 12px;">Use line breaks to format the address across multiple lines.</small>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="contactWorkingHours">Working Hours <span style="color: #ef4444;">*</span></label>
+                  <textarea id="contactWorkingHours" rows="2" placeholder="Monday - Saturday&#10;07:00AM - 10:00PM" required></textarea>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="contactWorkingHoursNote">Working Hours Note</label>
+                  <input type="text" id="contactWorkingHoursNote" placeholder="(Except Public Holidays)" />
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
+                <button type="button" class="btn btn-outline" onclick="loadContactDetails()">Reset</button>
+                <button type="submit" id="saveContactDetailsBtn" class="btn btn-primary">Save Contact Details</button>
+              </div>
+            </form>
           </div>
         </section>
 

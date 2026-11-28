@@ -6,6 +6,7 @@ import { useShop } from '../context/ShopContext';
 import { useAuth } from '../context/AuthContext';
 import { searchLocalCatalog, renderHighlightedText, getCategoryPath, getBrandPath } from '../utils/searchEngine';
 import { getProductUrl } from '../utils/productUrl';
+import { useContactDetails } from '../utils/contactDetails';
 
 const HeroSection = ({ 
   isHome = true, 
@@ -33,6 +34,7 @@ const HeroSection = ({
   const location = useLocation();
   const isMenuLockedRef = useRef(false);
   const { cartCount, wishlistCount, ordersCount } = useShop();
+  const contactDetails = useContactDetails();
   const { user, isAuthenticated, logout } = useAuth();
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
@@ -724,11 +726,11 @@ const HeroSection = ({
           </div>
 
           <div className="mobile-menu-contact">
-            <a href="tel:+971501234567" className="mobile-menu-item">
-              <Phone size={16} /> <span>+971 50 123 4567</span>
+            <a href={`tel:${((contactDetails.phones && contactDetails.phones[0]) || contactDetails.phone || '').replace(/\s+/g, '')}`} className="mobile-menu-item">
+              <Phone size={16} /> <span>{(contactDetails.phones && contactDetails.phones[0]) || contactDetails.phone}</span>
             </a>
-            <a href="mailto:sales@superlight.ae" className="mobile-menu-item">
-              <Mail size={16} /> <span>sales@superlight.ae</span>
+            <a href={`mailto:${contactDetails.email}`} className="mobile-menu-item">
+              <Mail size={16} /> <span>{contactDetails.email}</span>
             </a>
           </div>
         </div>
@@ -748,7 +750,7 @@ const HeroSection = ({
               <a href="#" className="top-bar-social-link" aria-label="Instagram">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
               </a>
-              <a href="https://wa.me/971545810080" target="_blank" rel="noopener noreferrer" className="top-bar-social-link" aria-label="WhatsApp">
+              <a href={`https://wa.me/${(contactDetails.whatsapp_number || '').replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="top-bar-social-link" aria-label="WhatsApp">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
               </a>
               <a href="#" className="top-bar-social-link" aria-label="LinkedIn">
@@ -757,9 +759,9 @@ const HeroSection = ({
             </div>
           </div>
           <div className="top-bar-right">
-            <span className="top-bar-item" style={{fontWeight: '600'}}>Email: Sales1@superlight.ae</span>
+            <span className="top-bar-item" style={{fontWeight: '600'}}>Email: {contactDetails.email}</span>
             <span className="divider" style={{marginLeft: '4px', marginRight: '4px'}}>|</span>
-            <span className="top-bar-item" style={{fontWeight: '600'}}>WhatsApp: +971545810080</span>
+            <span className="top-bar-item" style={{fontWeight: '600'}}>WhatsApp: {contactDetails.whatsapp_number}</span>
           </div>
         </div>
       </div>

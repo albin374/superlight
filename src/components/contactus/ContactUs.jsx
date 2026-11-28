@@ -4,9 +4,19 @@ import {
   MapPin, Phone, Mail, Clock, ArrowRight, 
   ChevronLeft, ChevronRight, CheckCircle2, AlertCircle, Loader2 
 } from 'lucide-react';
+import { useContactDetails } from '../../utils/contactDetails';
 import './ContactUs.css';
 
+const renderMultiline = (text = '') =>
+  text.split('\n').map((line, idx, arr) => (
+    <React.Fragment key={idx}>
+      {line}
+      {idx < arr.length - 1 && <br />}
+    </React.Fragment>
+  ));
+
 const ContactUs = () => {
+  const contactDetails = useContactDetails();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -151,15 +161,19 @@ const ContactUs = () => {
             <div className="detail-text">
                <h4>Address</h4>
                <p>
-                 <a 
-                   href="https://maps.app.goo.gl/obHWpxCkidafsqLu5" 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   style={{ color: 'inherit', textDecoration: 'none' }}
-                   title="View on Google Maps"
-                 >
-                   Superlight Electricals, Rafi Centre,<br/>Naif - Deira, Dubai, UAE
-                 </a>
+                 {contactDetails.map_url ? (
+                   <a 
+                     href={contactDetails.map_url} 
+                     target="_blank" 
+                     rel="noopener noreferrer"
+                     style={{ color: 'inherit', textDecoration: 'none' }}
+                     title="View on Google Maps"
+                   >
+                     {renderMultiline(contactDetails.address)}
+                   </a>
+                 ) : (
+                   renderMultiline(contactDetails.address)
+                 )}
                </p>
             </div>
           </div>
@@ -168,7 +182,7 @@ const ContactUs = () => {
             <div className="icon-wrap"><Phone size={24} strokeWidth={1.5} /></div>
             <div className="detail-text">
                <h4>Phone</h4>
-               <p>+971 43298869</p>
+               <p>{renderMultiline(contactDetails.phone)}</p>
             </div>
           </div>
 
@@ -176,7 +190,7 @@ const ContactUs = () => {
             <div className="icon-wrap"><Mail size={24} strokeWidth={1.5} /></div>
             <div className="detail-text">
                <h4>Email</h4>
-               <p>sales1@superlight.ae</p>
+               <p>{contactDetails.email}</p>
             </div>
           </div>
 
@@ -184,7 +198,15 @@ const ContactUs = () => {
             <div className="icon-wrap"><Clock size={24} strokeWidth={1.5} /></div>
             <div className="detail-text">
                <h4>Working Hours</h4>
-               <p>Monday - Saturday<br/>07:00AM - 10:00PM<br/><span style={{fontSize: '0.85rem', color: '#9ca3af'}}>(Except Public Holidays)</span></p>
+               <p>
+                 {renderMultiline(contactDetails.working_hours)}
+                 {contactDetails.working_hours_note && (
+                   <>
+                     <br />
+                     <span style={{fontSize: '0.85rem', color: '#9ca3af'}}>{contactDetails.working_hours_note}</span>
+                   </>
+                 )}
+               </p>
             </div>
           </div>
         </div>
@@ -330,8 +352,8 @@ const ContactUs = () => {
                <p>Call us now or send an email — our team is always ready to support you.</p>
             </div>
             <div className="ia-buttons">
-               <button className="ia-btn"><Phone size={18} /> +971 43298869</button>
-               <button className="ia-btn"><Mail size={18} /> sales1@superlight.ae</button>
+               <button className="ia-btn" onClick={() => { const p = (contactDetails.phones && contactDetails.phones[0]) || contactDetails.phone; if (p) window.location.href = `tel:${p.replace(/\s+/g, '')}`; }}><Phone size={18} /> {(contactDetails.phones && contactDetails.phones[0]) || contactDetails.phone}</button>
+               <button className="ia-btn" onClick={() => { if (contactDetails.email) window.location.href = `mailto:${contactDetails.email}`; }}><Mail size={18} /> {contactDetails.email}</button>
             </div>
          </div>
       </div>

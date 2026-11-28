@@ -358,7 +358,7 @@ function showApp() {
 
 // Switch navigation tabs
 function switchTab(tabId) {
-  const validTabs = ['dashboard', 'products', 'categories', 'brands', 'orders', 'users', 'inquiries', 'banners'];
+  const validTabs = ['dashboard', 'products', 'categories', 'brands', 'orders', 'users', 'inquiries', 'banners', 'contact-details'];
   if (!validTabs.includes(tabId)) tabId = 'dashboard';
   localStorage.setItem('superlight_admin_tab', tabId);
 
@@ -400,7 +400,8 @@ function switchTab(tabId) {
     orders: 'Customer Orders',
     users: 'Registered Users',
     inquiries: 'Inquiries & Leads',
-    banners: 'Home Page Banner Slider'
+    banners: 'Home Page Banner Slider',
+    'contact-details': 'Our Contact Details'
   };
   pageTitle.innerText = titles[tabId] || 'Dashboard';
 
@@ -413,6 +414,7 @@ function switchTab(tabId) {
   if (tabId === 'users') loadUsers();
   if (tabId === 'inquiries') loadInquiries();
   if (tabId === 'banners') loadBanners();
+  if (tabId === 'contact-details') loadContactDetails();
 
   // Close mobile sidebar if open
   document.querySelector('.sidebar')?.classList.remove('open');
@@ -3655,5 +3657,138 @@ async function uploadSingleBannerImage(input, targetInputId, previewImgId) {
     showToast('Error uploading image.', 'error');
   } finally {
     input.value = '';
+  }
+}
+
+/* ==========================================================================
+   TAB 8: OUR CONTACT DETAILS
+   ========================================================================== */
+function renderContactPhoneInputs(phones = []) {
+  const listEl = document.getElementById('contactPhonesList');
+  if (!listEl) return;
+  const items = Array.isArray(phones) && phones.length > 0 ? phones : [''];
+  listEl.innerHTML = items.map((val, idx) => `
+    <div class="contact-phone-row" style="display: flex; gap: 8px; align-items: center;">
+      <input type="text" class="contact-phone-input" value="${escapeHtml(val)}" placeholder="+971 43298869" ${idx === 0 ? 'required' : ''} />
+      ${items.length > 1 ? `<button type="button" class="btn btn-outline btn-sm" onclick="removeContactPhoneRow(this)" title="Remove phone number" style="flex-shrink: 0; padding: 10px 12px;">&times;</button>` : ''}
+    </div>
+  `).join('');
+}
+
+function getContactPhoneValues() {
+  return Array.from(document.querySelectorAll('#contactPhonesList .contact-phone-input'))
+    .map(el => el.value.trim())
+    .filter(Boolean);
+}
+
+function addContactPhoneRow() {
+  const current = Array.from(document.querySelectorAll('#contactPhonesList .contact-phone-input')).map(el => el.value);
+  current.push('');
+  renderContactPhoneInputs(current);
+  const inputs = document.querySelectorAll('#contactPhonesList .contact-phone-input');
+  if (inputs.length > 0) inputs[inputs.length - 1].focus();
+}
+
+function removeContactPhoneRow(btn) {
+  const row = btn.closest('.contact-phone-row');
+  if (row) row.remove();
+  const remaining = Array.from(document.querySelectorAll('#contactPhonesList .contact-phone-input')).map(el => el.value);
+  renderContactPhoneInputs(remaining.length > 0 ? remaining : ['']);
+}
+
+async function loadContactDetails() {
+  try {
+    const res = await fetch(`${API_BASE}/admin/contact-details`, {
+      headers: { 'Authorization': `Bearer ${authToken}` }
+    });
+    const data = await res.json();
+    if (!data.success || !data.contactDetails) {
+      showToast(data.message || 'Failed to load contact details.', 'error');
+      return;
+    }
+
+    const cd = data.contactDetails;
+    const whatsappEl = document.getElementById('contactWhatsappNumber');
+    const emailEl = document.getElementById('contactEmail');
+    const addressEl = document.getElementById('contactAddress');
+    const mapUrlEl = document.getElementById('contactMapUrl');
+    const hoursEl = document.getElementById('contactWorkingHours');
+    const noteEl = document.getElementById('contactWorkingHoursNote');
+    const updatedEl = document.getElementById('contactDetailsUpdatedAt');
+
+    const phones = Array.isArray(cd.phones) && cd.phones.length > 0
+      ? cd.phones
+      : String(cd.phone || '').split(/\r?\n/).map(p => p.trim()).filter(Boolean);
+    renderContactPhoneInputs(phones);
+
+    if (whatsappEl) whatsappEl.value = cd.whatsapp_number || '';
+    if (emailEl) emailEl.value = cd.email || '';
+    if (addressEl) addressEl.value = cd.address || '';
+    if (mapUrlEl) mapUrlEl.value = cd.map_url || '';
+    if (hoursEl) hoursEl.value = cd.working_hours || '';
+    if (noteEl) noteEl.value = cd.working_hours_note || '';
+    if (updatedEl) {
+      updatedEl.textContent = cd.updated_at
+        ? `Last updated: ${new Date(cd.updated_at).toLocaleString()}`
+        : '';
+    }
+  } catch (err) {
+    console.error('Error loading contact details:', err);
+    showToast('Error loading contact details.', 'error');
+  }
+}
+
+async function saveContactDetails(e) {
+  e.preventDefault();
+  const btn = document.getElementById('saveContactDetailsBtn');
+  const phones = getContactPhoneValues();
+  const payload = {
+    phones,
+    phone: phones.join('\n'),
+    whatsapp_number: document.getElementById('contactWhatsappNumber')?.value.trim() || '',
+    email: document.getElementById('contactEmail')?.value.trim() || '',
+    address: document.getElementById('contactAddress')?.value.trim() || '',
+    map_url: document.getElementById('contactMapUrl')?.value.trim() || '',
+    working_hours: document.getElementById('contactWorkingHours')?.value.trim() || '',
+    working_hours_note: document.getElementById('contactWorkingHoursNote')?.value.trim() || ''
+  };
+
+  if (phones.length === 0 || !payload.whatsapp_number || !payload.email || !payload.address || !payload.working_hours) {
+    showToast('Please fill in all required contact fields including Phone and WhatsApp Number.', 'warning');
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+  }
+
+  try {
+    const res = await fetch(`${API_BASE}/admin/contact-details`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${authToken}`
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast('Contact details updated successfully!', 'success');
+      const updatedEl = document.getElementById('contactDetailsUpdatedAt');
+      if (updatedEl && data.contactDetails?.updated_at) {
+        updatedEl.textContent = `Last updated: ${new Date(data.contactDetails.updated_at).toLocaleString()}`;
+      }
+    } else {
+      showToast(data.message || 'Failed to save contact details.', 'error');
+    }
+  } catch (err) {
+    console.error('Error saving contact details:', err);
+    showToast('Error saving contact details.', 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Save Contact Details';
+    }
   }
 }

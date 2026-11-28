@@ -17,15 +17,22 @@ import {
 import { useShop } from '../../context/ShopContext';
 import { useAuth } from '../../context/AuthContext';
 import { WhatsAppIcon } from '../common/WhatsAppOrderModal';
-import { getProductUrl, getProductCategorySlug, getProductSubcategorySlug } from '../../utils/productUrl';
+import {
+  getProductUrl,
+  getProductCategorySlug,
+  getProductSubcategorySlug,
+  getProductCategoryLabel,
+  getProductSku,
+  getProductAbsoluteUrl
+} from '../../utils/productUrl';
+import { DEFAULT_CONTACT_DETAILS, fetchLatestContactDetails } from '../../utils/contactDetails';
 import './CartPage.css';
-
-const TARGET_PHONE_NUMBER = '971545810080'; // Target: +971 54 581 0080
 
 const CartPage = ({ onProductClick }) => {
   const navigate = useNavigate();
   const { cart, cartCount, cartSubtotal, updateCartQty, removeFromCart, clearCart, createOrder } = useShop();
   const { user, requireAuth } = useAuth();
+  const [whatsappNumber, setWhatsappNumber] = useState(DEFAULT_CONTACT_DETAILS.whatsapp_number);
 
   // WhatsApp Checkout Modal state
   const [isWaModalOpen, setIsWaModalOpen] = useState(false);
@@ -33,6 +40,19 @@ const CartPage = ({ onProductClick }) => {
   const [customerPhone, setCustomerPhone] = useState('');
   const [deliveryLocation, setDeliveryLocation] = useState('');
   const [notes, setNotes] = useState('');
+
+  // Fetch latest WhatsApp number on mount and whenever checkout modal opens
+  useEffect(() => {
+    let cancelled = false;
+    fetchLatestContactDetails().then((details) => {
+      if (!cancelled && details?.whatsapp_number) {
+        setWhatsappNumber(details.whatsapp_number);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isWaModalOpen]);
 
   // Auto-fill user credentials when modal is opened
   useEffect(() => {
@@ -61,7 +81,11 @@ const CartPage = ({ onProductClick }) => {
     let itemsList = '';
     cart.forEach((item, index) => {
       const lineTotal = ((item.numericPrice || 0) * (item.quantity || 1)).toFixed(2);
-      itemsList += `${index + 1}. *${item.name}*\n   Brand: ${item.brand || 'Super Light'} | Qty: ${item.quantity} | Total: AED ${lineTotal}\n`;
+      const categoryLabel = getProductCategoryLabel(item);
+      const itemDisplayName = `${categoryLabel ? `${categoryLabel} / ` : ''}${item.name}`;
+      const itemCode = (item.code || item.model || item.sku || getProductSku(item) || '').toUpperCase();
+      const itemPageUrl = getProductAbsoluteUrl(item);
+      itemsList += `${index + 1}. *${itemDisplayName}*\n   Code: ${itemCode} | Brand: ${item.brand || 'Super Light'} | Qty: ${item.quantity} | Total: AED ${lineTotal}\n   Product Link: ${itemPageUrl}\n`;
     });
 
     // 1. Record order in backend DB & customer local orders
@@ -106,7 +130,7 @@ ${itemsList}--------------------------------
 ${notes.trim() ? `*Notes:* ${notes.trim()}\n` : ''}--------------------------------
 _Order recorded & submitted via Super Light Online Store_`;
 
-    const cleanPhone = TARGET_PHONE_NUMBER.replace(/[^0-9]/g, '');
+    const cleanPhone = (whatsappNumber || DEFAULT_CONTACT_DETAILS.whatsapp_number).replace(/[^0-9]/g, '');
     const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(formattedMessage)}`;
 
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -315,7 +339,7 @@ _Order recorded & submitted via Super Light Online Store_`;
                 </div>
                 <div className="cart-guarantee-item">
                   <Clock size={18} className="cart-guarantee-icon" />
-                  <span>Direct WhatsApp Assistance: +91 {TARGET_PHONE_NUMBER}</span>
+                  <span>Direct WhatsApp Assistance: {whatsappNumber}</span>
                 </div>
               </div>
             </div>

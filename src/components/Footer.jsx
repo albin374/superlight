@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { useContactDetails } from '../utils/contactDetails';
 import './Footer.css';
 
 const Facebook = ({size}) => (
@@ -21,6 +22,7 @@ const Youtube = ({size}) => (
 
 const Footer = ({ goToCompanyOverview }) => {
   const navigate = useNavigate();
+  const contactDetails = useContactDetails();
 
   const handleNav = (e, path) => {
     e.preventDefault();
@@ -88,19 +90,23 @@ const Footer = ({ goToCompanyOverview }) => {
             <ul className="contact-info">
               <li>
                 <MapPin size={16} className="contact-icon" /> 
-                <a 
-                  href="https://maps.app.goo.gl/obHWpxCkidafsqLu5" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  style={{ color: 'inherit', textDecoration: 'none' }}
-                  title="View on Google Maps"
-                >
-                  Superlight Electricals, Rafi Centre, Naif - Deira, Dubai
-                </a>
+                {contactDetails.map_url ? (
+                  <a 
+                    href={contactDetails.map_url} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    style={{ color: 'inherit', textDecoration: 'none' }}
+                    title="View on Google Maps"
+                  >
+                    {contactDetails.address.replace(/\n+/g, ', ')}
+                  </a>
+                ) : (
+                  <span>{contactDetails.address.replace(/\n+/g, ', ')}</span>
+                )}
               </li>
-              <li><Phone size={16} className="contact-icon" /> <span>+971 43298869</span></li>
-              <li><Mail size={16} className="contact-icon" /> <span>sales@superlight.ae</span></li>
-              <li><Clock size={16} className="contact-icon" /> <span>Mon - Sat: 07:00AM - 10:00PM</span></li>
+              <li><Phone size={16} className="contact-icon" /> <span>{(contactDetails.phones && contactDetails.phones.length > 0) ? contactDetails.phones.join(' / ') : contactDetails.phone}</span></li>
+              <li><Mail size={16} className="contact-icon" /> <span>{contactDetails.email}</span></li>
+              <li><Clock size={16} className="contact-icon" /> <span>{contactDetails.working_hours.replace(/\n+/g, ': ')}</span></li>
             </ul>
           </div>
 

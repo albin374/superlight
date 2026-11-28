@@ -181,6 +181,45 @@ if (isMySQLConfigured) {
             `);
           }
         } catch (banErr) {}
+
+        // Ensure contact_details table exists
+        try {
+          await pool.query(`
+            CREATE TABLE IF NOT EXISTS contact_details (
+              id INT AUTO_INCREMENT PRIMARY KEY,
+              address TEXT NOT NULL,
+              map_url VARCHAR(1000) NULL,
+              phone TEXT NOT NULL,
+              whatsapp_number VARCHAR(100) NULL,
+              email VARCHAR(255) NOT NULL,
+              working_hours TEXT NOT NULL,
+              working_hours_note VARCHAR(255) NULL,
+              updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+          `);
+          try {
+            const [cdCols] = await pool.query('SHOW COLUMNS FROM contact_details');
+            const cdNames = cdCols.map(c => c.Field);
+            if (!cdNames.includes('whatsapp_number')) {
+              await pool.query("ALTER TABLE contact_details ADD COLUMN whatsapp_number VARCHAR(100) NULL DEFAULT '+971 54 581 0080' AFTER phone");
+            }
+          } catch (cdColErr) {}
+          const [cRows] = await pool.query('SELECT count(*) as count FROM contact_details');
+          if (cRows[0].count === 0) {
+            await pool.query(
+              `INSERT INTO contact_details (address, map_url, phone, whatsapp_number, email, working_hours, working_hours_note) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+              [
+                'Superlight Electricals, Rafi Centre,\nNaif - Deira, Dubai, UAE',
+                'https://maps.app.goo.gl/obHWpxCkidafsqLu5',
+                '+971 43298869',
+                '+971 54 581 0080',
+                'sales1@superlight.ae',
+                'Monday - Saturday\n07:00AM - 10:00PM',
+                '(Except Public Holidays)'
+              ]
+            );
+          }
+        } catch (cdErr) {}
       } catch (colErr) {
         console.warn('⚠️ [Aiven MySQL] Column check notice:', colErr.message);
       }
@@ -296,6 +335,43 @@ if (isMySQLConfigured) {
           stmt.run('/Warm Modern Open-Plan Interior.png', '/Luxurious Warm-Toned Open-Plan Interior.png', 'Warm Modern Interior Ambiance', 3);
         }
       } catch (banErr) {}
+
+      try {
+        sqliteDb.exec(`
+          CREATE TABLE IF NOT EXISTS contact_details (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            address TEXT NOT NULL,
+            map_url TEXT,
+            phone TEXT NOT NULL,
+            whatsapp_number TEXT,
+            email TEXT NOT NULL,
+            working_hours TEXT NOT NULL,
+            working_hours_note TEXT,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+          );
+        `);
+        try {
+          const cdCols = sqliteDb.prepare("PRAGMA table_info('contact_details')").all();
+          if (!cdCols.some(c => c.name === 'whatsapp_number')) {
+            sqliteDb.exec("ALTER TABLE contact_details ADD COLUMN whatsapp_number TEXT DEFAULT '+971 54 581 0080';");
+          }
+        } catch (cdColErr) {}
+        const cCount = sqliteDb.prepare('SELECT count(*) as count FROM contact_details').get().count;
+        if (cCount === 0) {
+          const cStmt = sqliteDb.prepare(
+            'INSERT INTO contact_details (address, map_url, phone, whatsapp_number, email, working_hours, working_hours_note) VALUES (?, ?, ?, ?, ?, ?, ?)'
+          );
+          cStmt.run(
+            'Superlight Electricals, Rafi Centre,\nNaif - Deira, Dubai, UAE',
+            'https://maps.app.goo.gl/obHWpxCkidafsqLu5',
+            '+971 43298869',
+            '+971 54 581 0080',
+            'sales1@superlight.ae',
+            'Monday - Saturday\n07:00AM - 10:00PM',
+            '(Except Public Holidays)'
+          );
+        }
+      } catch (cdErr) {}
     } catch (e) {}
     console.log('[SQLite] Local database initialized with uploaded_files and users tables.');
   };

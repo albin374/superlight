@@ -296,6 +296,38 @@ export function getProductUrl(product) {
   return '/product-details';
 }
 
+export function getProductCategoryLabel(product) {
+  if (!product) return '';
+  if (product.category_name && String(product.category_name).trim()) {
+    return String(product.category_name).trim();
+  }
+  if (product.category && String(product.category).trim()) {
+    const raw = String(product.category).trim();
+    const mapped = CATEGORY_MAP[raw.toLowerCase()];
+    return mapped ? mapped.name : raw;
+  }
+  const slug = getProductCategorySlug(product);
+  return CATEGORY_NAMES[slug] || '';
+}
+
+export function getProductAbsoluteUrl(product) {
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  return `${origin}${getProductUrl(product)}`;
+}
+
+export function getProductImageUrl(product) {
+  if (!product) return '';
+  const rawImg =
+    product.image ||
+    (Array.isArray(product.images) && product.images.length > 0 ? product.images[0] : '') ||
+    '/prod_downlight_1791451418016.png';
+  const trimmed = String(rawImg).trim();
+  if (!trimmed) return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  return `${origin}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+}
+
 // Built-in static catalog of all pre-populated products (featured, best sellers, etc.)
 // for instant resolution on hard reload or direct navigation
 export const STATIC_CATALOG = [

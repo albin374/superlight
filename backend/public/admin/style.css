@@ -1056,11 +1056,15 @@ body {
 .form-row { display: flex; gap: 16px; margin-bottom: 16px; }
 .flex-1 { flex: 1; }
 .flex-2 { flex: 2; }
-.modal-body .form-group { margin-bottom: 16px; }
+.modal-body .form-group,
+#contactDetailsForm .form-group { margin-bottom: 16px; }
 
 .modal-body input,
 .modal-body select,
-.modal-body textarea {
+.modal-body textarea,
+#contactDetailsForm input,
+#contactDetailsForm select,
+#contactDetailsForm textarea {
   width: 100%;
   padding: 11px 14px;
   background: var(--bg-base);
@@ -1073,11 +1077,16 @@ body {
 }
 
 .modal-body input::placeholder,
-.modal-body textarea::placeholder { color: var(--text-muted); }
+.modal-body textarea::placeholder,
+#contactDetailsForm input::placeholder,
+#contactDetailsForm textarea::placeholder { color: var(--text-muted); }
 
 .modal-body input:focus,
 .modal-body select:focus,
-.modal-body textarea:focus {
+.modal-body textarea:focus,
+#contactDetailsForm input:focus,
+#contactDetailsForm select:focus,
+#contactDetailsForm textarea:focus {
   outline: none;
   border-color: var(--brand);
   box-shadow: 0 0 0 3px var(--brand-glow);

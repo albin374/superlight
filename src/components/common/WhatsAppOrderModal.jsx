@@ -2,7 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { X, Plus, Minus, Send, CheckCircle2 } from 'lucide-react';
 import { useShop } from '../../context/ShopContext';
 import { useAuth } from '../../context/AuthContext';
-import { getProductCategorySlug, getProductSubcategorySlug } from '../../utils/productUrl';
+import {
+  getProductCategorySlug,
+  getProductSubcategorySlug,
+  getProductCategoryLabel,
+  getProductSku,
+  getProductAbsoluteUrl
+} from '../../utils/productUrl';
+import { DEFAULT_CONTACT_DETAILS, fetchLatestContactDetails } from '../../utils/contactDetails';
 import './WhatsAppOrderModal.css';
 
 // Crisp WhatsApp SVG Icon
@@ -19,8 +26,6 @@ export const WhatsAppIcon = ({ size = 18, color = 'currentColor', className = ''
   </svg>
 );
 
-const TARGET_PHONE_NUMBER = '971545810080'; // Target: +971 54 581 0080
-
 const WhatsAppOrderModal = ({ isOpen, product, onClose }) => {
   const { createOrder } = useShop();
   const { user, isAuthenticated, promptLogin } = useAuth();
@@ -30,6 +35,7 @@ const WhatsAppOrderModal = ({ isOpen, product, onClose }) => {
   const [deliveryLocation, setDeliveryLocation] = useState('');
   const [notes, setNotes] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [whatsappNumber, setWhatsappNumber] = useState(DEFAULT_CONTACT_DETAILS.whatsapp_number);
 
   useEffect(() => {
     if (isOpen) {
@@ -41,6 +47,12 @@ const WhatsAppOrderModal = ({ isOpen, product, onClose }) => {
         });
         return;
       }
+
+      fetchLatestContactDetails().then((details) => {
+        if (details?.whatsapp_number) {
+          setWhatsappNumber(details.whatsapp_number);
+        }
+      });
 
       setQuantity(Number(product?.quantity) > 0 ? Number(product.quantity) : 1);
       setNotes('');
@@ -107,15 +119,22 @@ const WhatsAppOrderModal = ({ isOpen, product, onClose }) => {
       order_source: 'WhatsApp'
     });
 
+    const categoryLabel = getProductCategoryLabel(product);
+    const productDisplayName = `${categoryLabel ? `${categoryLabel} / ` : ''}${(product.name || '').toUpperCase()}`;
+    const productCode = (product.code || product.model || product.sku || getProductSku(product) || '').toUpperCase();
+    const productPageUrl = getProductAbsoluteUrl(product);
+
     const formattedMessage = 
 `*NEW ORDER INQUIRY - SUPER LIGHT*
 *Order Number:* #${orderNumber}
 --------------------------------
-*Product:* ${(product.name || '').toUpperCase()}
+*Product:* ${productDisplayName}
+*Code:* ${productCode}
 *Brand:* ${((product.brand || 'Super Light') || '').toUpperCase()}
 *Price:* ${currencyPrefix}${numericPrice.toFixed(2)}
 *Quantity:* ${quantity}
 *Total Amount:* ${currencyPrefix}${totalPrice}
+*Product Link:* ${productPageUrl}
 --------------------------------
 *Customer Name:* ${customerName.trim() || 'Not specified'}
 *Phone Number:* ${customerPhone.trim() || 'Not specified'}
@@ -123,8 +142,8 @@ const WhatsAppOrderModal = ({ isOpen, product, onClose }) => {
 ${notes.trim() ? `*Notes:* ${notes.trim()}\n` : ''}--------------------------------
 _Order recorded & submitted via Super Light Online Store_`;
 
-    // Target international format: +971 54 581 0080 (971545810080)
-    const cleanPhone = TARGET_PHONE_NUMBER.replace(/[^0-9]/g, '');
+    // Target international format from admin Contact Details
+    const cleanPhone = (whatsappNumber || DEFAULT_CONTACT_DETAILS.whatsapp_number).replace(/[^0-9]/g, '');
     const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(formattedMessage)}`;
 
     // Open WhatsApp in new tab

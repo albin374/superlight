@@ -2284,6 +2284,134 @@ app.post('/api/cloudinary/migrate', authenticateToken, async (req, res) => {
   }
 });
 
+/* ==========================================================================
+   CONTACT DETAILS MANAGEMENT
+   ========================================================================== */
+const DEFAULT_CONTACT_DETAILS = {
+  address: 'Superlight Electricals, Rafi Centre,\nNaif - Deira, Dubai, UAE',
+  map_url: 'https://maps.app.goo.gl/obHWpxCkidafsqLu5',
+  phone: '+971 43298869',
+  phones: ['+971 43298869'],
+  whatsapp_number: '+971 54 581 0080',
+  email: 'sales1@superlight.ae',
+  working_hours: 'Monday - Saturday\n07:00AM - 10:00PM',
+  working_hours_note: '(Except Public Holidays)'
+};
+
+const formatContactDetailsRow = (row) => {
+  if (!row) return DEFAULT_CONTACT_DETAILS;
+  const phones = String(row.phone || '')
+    .split(/\r?\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  return {
+    ...row,
+    phone: phones.join('\n') || DEFAULT_CONTACT_DETAILS.phone,
+    phones: phones.length > 0 ? phones : DEFAULT_CONTACT_DETAILS.phones,
+    whatsapp_number: (row.whatsapp_number && row.whatsapp_number.trim()) || DEFAULT_CONTACT_DETAILS.whatsapp_number
+  };
+};
+
+// GET /api/contact-details (Public endpoint for storefront)
+app.get('/api/contact-details', async (req, res) => {
+  try {
+    const row = await db.prepare(
+      'SELECT id, address, map_url, phone, whatsapp_number, email, working_hours, working_hours_note, updated_at FROM contact_details ORDER BY id ASC LIMIT 1'
+    ).get();
+    res.json({ success: true, contactDetails: formatContactDetailsRow(row) });
+  } catch (err) {
+    console.error('Error fetching contact details:', err);
+    res.status(500).json({ success: false, message: 'Failed to load contact details.' });
+  }
+});
+
+// GET /api/admin/contact-details (Admin endpoint)
+app.get('/api/admin/contact-details', authenticateToken, async (req, res) => {
+  try {
+    const row = await db.prepare(
+      'SELECT id, address, map_url, phone, whatsapp_number, email, working_hours, working_hours_note, updated_at FROM contact_details ORDER BY id ASC LIMIT 1'
+    ).get();
+    res.json({ success: true, contactDetails: formatContactDetailsRow(row) });
+  } catch (err) {
+    console.error('Error fetching admin contact details:', err);
+    res.status(500).json({ success: false, message: 'Failed to load contact details.' });
+  }
+});
+
+// PUT /api/admin/contact-details (Admin endpoint to update Our Contact Details)
+app.put('/api/admin/contact-details', authenticateToken, async (req, res) => {
+  try {
+    const {
+      address = '',
+      map_url = '',
+      phone = '',
+      phones,
+      whatsapp_number = '',
+      email = '',
+      working_hours = '',
+      working_hours_note = ''
+    } = req.body;
+
+    const normalizedPhones = Array.isArray(phones)
+      ? phones.map((p) => String(p || '').trim()).filter(Boolean)
+      : String(phone || '').split(/\r?\n/).map((p) => p.trim()).filter(Boolean);
+    const phoneStr = normalizedPhones.join('\n');
+    const cleanWhatsapp = String(whatsapp_number || '').trim();
+
+    if (!address.trim() || !phoneStr || !cleanWhatsapp || !email.trim() || !working_hours.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Address, at least one Phone Number, WhatsApp Number, Email, and Working Hours are required.'
+      });
+    }
+
+    const existing = await db.prepare('SELECT id FROM contact_details ORDER BY id ASC LIMIT 1').get();
+    if (existing) {
+      await db.prepare(`
+        UPDATE contact_details
+        SET address = ?, map_url = ?, phone = ?, whatsapp_number = ?, email = ?, working_hours = ?, working_hours_note = ?, updated_at = CURRENT_TIMESTAMP
+        WHERE id = ?
+      `).run(
+        address.trim(),
+        map_url.trim(),
+        phoneStr,
+        cleanWhatsapp,
+        email.trim(),
+        working_hours.trim(),
+        working_hours_note.trim(),
+        existing.id
+      );
+    } else {
+      await db.prepare(`
+        INSERT INTO contact_details (address, map_url, phone, whatsapp_number, email, working_hours, working_hours_note)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        address.trim(),
+        map_url.trim(),
+        phoneStr,
+        cleanWhatsapp,
+        email.trim(),
+        working_hours.trim(),
+        working_hours_note.trim()
+      );
+    }
+
+    const updated = await db.prepare(
+      'SELECT id, address, map_url, phone, whatsapp_number, email, working_hours, working_hours_note, updated_at FROM contact_details ORDER BY id ASC LIMIT 1'
+    ).get();
+
+    await logActivity(req.user.id, 'Updated Contact Details', `Updated store contact details (${email.trim()}, WhatsApp: ${cleanWhatsapp})`);
+    res.json({
+      success: true,
+      message: 'Contact details updated successfully!',
+      contactDetails: formatContactDetailsRow(updated)
+    });
+  } catch (err) {
+    console.error('Error updating contact details:', err);
+    res.status(500).json({ success: false, message: 'Failed to update contact details.' });
+  }
+});
+
 // Root route redirects to admin dashboard
 app.get('/', (req, res) => {
   res.redirect('/admin');
